@@ -1,0 +1,151 @@
+================================================================================
+TEST CASES — USER APP (https://automationintesting.online/)
+================================================================================
+
+--- Search & Calendar Availability ---
+
+TC-U01 | Search available rooms by valid date range
+Type: Positive | Priority: High
+Preconditions: User App is open at https://automationintesting.online/#rooms; at least one room exists on the platform.
+Steps:
+  1. Select valid check-in and check-out dates (future dates, check-out > check-in).
+  2. Trigger room search / availability check.
+Expected Result: Available rooms matching the date range are displayed with room details and booking option.
+
+TC-U02 | Book an available room with valid guest data
+Type: Positive | Priority: High
+Preconditions: Booking section is open at https://automationintesting.online/#booking. At least one room is available for the selected future dates.
+Steps:
+  1. Open an available room and select valid check-in/check-out dates.
+  2. Fill in Firstname, Lastname, Email, and Phone with valid data.
+  3. Submit the booking form.
+Expected Result: Booking succeeds, confirmation feedback is shown, and the reserved dates become unavailable for that room.
+
+TC-U03 | Hide booked room from general search for reserved dates
+Type: Positive | Priority: High
+Preconditions: Booking section is open at https://automationintesting.online/#booking. A room is booked for a specific date range (e.g., via TC-U02).
+Steps:
+  1. Return to the User App home page.
+  2. Search using the same check-in and check-out dates.
+Expected Result: The booked room is no longer listed among available rooms for those dates.
+
+TC-U04 | Display previously booked dates as unavailable in calendar
+Type: Positive | Priority: High
+Preconditions: Booking section is open at https://automationintesting.online/#booking. A room already has at least one active booking in the calendar.
+Steps:
+  1. Open the booking calendar for that room.
+  2. Inspect the previously booked dates.
+Expected Result: Occupied dates are visually marked as unavailable / blocked from selection.
+
+--- Room Booking Validation & Boundary Checks ---
+
+TC-U05 | Reject room booking with all required fields empty
+Type: Negative | Priority: High
+Preconditions: Booking section is open at https://automationintesting.online/#booking. Room booking form is open on User App.
+Steps:
+  1. Select valid dates.
+  2. Leave all required fields empty (Firstname, Lastname, Email, Phone, and any mandatory text fields).
+  3. Submit the booking form.
+Expected Result: Booking is rejected and validation messages are displayed (order may vary), including:
+  - "Firstname should not be blank"
+  - "Lastname should not be blank"
+  - "must not be empty"
+  - "size must be between 3 and 18"
+  - "size must be between 11 and 21"
+  - "size must be between 3 and 30"
+
+TC-U06 | Reject room booking with invalid email format
+Type: Negative | Priority: Medium
+Preconditions: Booking section is open at https://automationintesting.online/#booking. Room booking form is open on User App.
+Steps:
+  1. Select valid dates.
+  2. Fill valid Firstname, Lastname, and Phone (11-21 chars), and enter an invalid Email (e.g., "not-an-email").
+  3. Submit the booking form.
+Expected Result: Booking is blocked and "must be a well-formed email address" is displayed.
+
+TC-U07 | Boundary check on booking dates (check-out before or equal to check-in / past dates)
+Type: Boundary | Priority: Medium
+Preconditions: Booking section is open at https://automationintesting.online/#booking. Room booking form / calendar is open on User App.
+Steps:
+  1. Attempt to select past dates, same-day check-in/check-out, or check-out earlier than check-in.
+  2. Try to proceed or submit the booking.
+Expected Result: Invalid date ranges are blocked or rejected with validation feedback; no booking is created.
+
+TC-U08 | Prevent booking on already occupied dates
+Type: Negative | Priority: High
+Preconditions: Booking section is open at https://automationintesting.online/#booking. Room has existing booked dates.
+Steps:
+  1. Open the booking flow for that room.
+  2. Attempt to select or submit a range overlapping already booked dates.
+Expected Result: System prevents selection or rejects the overlapping booking request.
+
+TC-U09 | Boundary value check for Phone field (11 to 21 characters)
+Type: Boundary | Priority: Medium
+Preconditions: Booking section is open at https://automationintesting.online/#booking; all other required fields are valid.
+Steps:
+  1. Test Phone field with boundary values:
+     - 10 characters (below min, e.g., "1234567890") -> expect validation error
+     - 11 characters (exact min, e.g., "12345678901") -> expect success
+     - 21 characters (exact max, e.g., "123456789012345678901") -> expect success
+     - 22 characters (above max, e.g., "1234567890123456789012") -> expect validation error
+  2. Submit the form for each value.
+Expected Result: Values of 11 and 21 characters are accepted; values of 10 and 22 characters are rejected with a validation error message.
+
+TC-U10 | Boundary value check for Firstname length (3-18 chars)
+Type: Boundary | Priority: Medium
+Preconditions: Booking section is open at https://automationintesting.online/#booking; other fields are valid.
+Steps:
+  1. Test Firstname with lengths 2 (reject), 3 (accept), 18 (accept), and 19 (reject).
+Expected Result: Lengths 3 and 18 are accepted; 2 and 19 are rejected with a size validation error.
+
+TC-U11 | Boundary value check for Lastname length (3-18 chars)
+Type: Boundary | Priority: Medium
+Preconditions: Booking section is open at https://automationintesting.online/#booking; other fields are valid.
+Steps:
+  1. Test Lastname with lengths 2 (reject), 3 (accept), 18 (accept), and 19 (reject).
+Expected Result: Lengths 3 and 18 are accepted; 2 and 19 are rejected with a size validation error.
+
+TC-U12 | Boundary value check for Email length (3-30 chars)
+Type: Boundary | Priority: Medium
+Preconditions: Booking section is open at https://automationintesting.online/#booking; other fields are valid.
+Steps:
+  1. Test valid-format Email with lengths 2 (reject), 3 (accept), 30 (accept), and 31 (reject).
+Expected Result: Lengths 3 and 30 are accepted; 2 and 31 are rejected with a size validation error.
+
+--- Send Us a Message ---
+
+TC-U13 | Submit contact form "Send Us a Message" with valid data
+Type: Positive | Priority: Medium
+Preconditions: Contact form is visible at https://automationintesting.online/#contact.
+Steps:
+  1. Fill Name, Email, Phone, Subject, and Message with valid values.
+  2. Click Submit.
+Expected Result: Submission succeeds and confirmation message is displayed.
+
+TC-U14 | Reject contact form "Send Us a Message" submission with all required fields empty
+Type: Negative | Priority: High
+Preconditions: Contact form is visible at https://automationintesting.online/#contact.
+Steps:
+  1. Leave Name, Email, Phone, Subject, and Message empty.
+  2. Click Submit.
+Expected Result: Form is not submitted and validation messages are shown (order may vary), including:
+  - "Name may not be blank"
+  - "Email may not be blank"
+  - "Phone may not be blank"
+  - "Phone must be between 11 and 21 characters."
+  - "Subject may not be blank"
+  - "Subject must be between 5 and 100 characters."
+  - "Message may not be blank"
+  - "Message must be between 20 and 2000 characters."
+
+--- Anchor Navigation ---
+
+TC-U15 | Navigate directly to User App sections via anchor links
+Type: Positive | Priority: Low
+Preconditions: Browser is open and able to load https://automationintesting.online/.
+Steps:
+  1. Open https://automationintesting.online/#rooms and verify the rooms section is visible.
+  2. Open https://automationintesting.online/#booking and verify the booking section/calendar is visible.
+  3. Open https://automationintesting.online/#location and verify the location/map section is visible.
+  4. Open https://automationintesting.online/#contact and verify the contact form is visible.
+Expected Result: Each anchor URL loads the page and scrolls to/displays its corresponding section without broken layout or errors.
