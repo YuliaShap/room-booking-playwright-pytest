@@ -6,6 +6,7 @@ TEST CASES — USER APP (https://automationintesting.online/)
 
 TC-U01 | Search available rooms by valid date range
 Type: Positive | Priority: High
+Tags: [UI: Playwright + pytest] [Smoke]
 Preconditions: User App is open at https://automationintesting.online/#rooms; at least one room exists on the platform.
 Steps:
   1. Select valid check-in and check-out dates (future dates, check-out > check-in).
@@ -14,6 +15,7 @@ Expected Result: Available rooms matching the date range are displayed with room
 
 TC-U02 | Book an available room with valid guest data
 Type: Positive | Priority: High
+Tags: [UI: Playwright + pytest] [API: pytest cleanup] [Critical E2E]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. At least one room is available for the selected future dates.
 Steps:
   1. Open an available room and select valid check-in/check-out dates.
@@ -23,6 +25,7 @@ Expected Result: Booking succeeds, confirmation feedback is shown, and the reser
 
 TC-U03 | Hide booked room from general search for reserved dates
 Type: Positive | Priority: High
+Tags: [UI: Playwright + pytest] [Regression]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. A room is booked for a specific date range (e.g., via TC-U02).
 Steps:
   1. Return to the User App home page.
@@ -31,6 +34,7 @@ Expected Result: The booked room is no longer listed among available rooms for t
 
 TC-U04 | Display previously booked dates as unavailable in calendar
 Type: Positive | Priority: High
+Tags: [UI: Playwright + pytest] [Regression]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. A room already has at least one active booking in the calendar.
 Steps:
   1. Open the booking calendar for that room.
@@ -41,6 +45,7 @@ Expected Result: Occupied dates are visually marked as unavailable / blocked fro
 
 TC-U05 | Reject room booking with all required fields empty
 Type: Negative | Priority: High
+Tags: [UI: Playwright + pytest (1 smoke)] [API: Postman] [Negative]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. Room booking form is open on User App.
 Steps:
   1. Select valid dates.
@@ -56,6 +61,7 @@ Expected Result: Booking is rejected and validation messages are displayed (orde
 
 TC-U06 | Reject room booking with invalid email format
 Type: Negative | Priority: Medium
+Tags: [API: Postman] [API: pytest] [Negative]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. Room booking form is open on User App.
 Steps:
   1. Select valid dates.
@@ -65,6 +71,7 @@ Expected Result: Booking is blocked and "must be a well-formed email address" is
 
 TC-U07 | Boundary check on booking dates (check-out before or equal to check-in / past dates)
 Type: Boundary | Priority: Medium
+Tags: [UI: Playwright + pytest (calendar block)] [API: Postman] [Boundary]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. Room booking form / calendar is open on User App.
 Steps:
   1. Attempt to select past dates, same-day check-in/check-out, or check-out earlier than check-in.
@@ -73,6 +80,7 @@ Expected Result: Invalid date ranges are blocked or rejected with validation fee
 
 TC-U08 | Prevent booking on already occupied dates
 Type: Negative | Priority: High
+Tags: [API: Postman] [Negative]
 Preconditions: Booking section is open at https://automationintesting.online/#booking. Room has existing booked dates.
 Steps:
   1. Open the booking flow for that room.
@@ -81,6 +89,7 @@ Expected Result: System prevents selection or rejects the overlapping booking re
 
 TC-U09 | Boundary value check for Phone field (11 to 21 characters)
 Type: Boundary | Priority: Medium
+Tags: [API: pytest] [API: Postman] [Boundary]
 Preconditions: Booking section is open at https://automationintesting.online/#booking; all other required fields are valid.
 Steps:
   1. Test Phone field with boundary values:
@@ -93,6 +102,7 @@ Expected Result: Values of 11 and 21 characters are accepted; values of 10 and 2
 
 TC-U10 | Boundary value check for Firstname length (3-18 chars)
 Type: Boundary | Priority: Medium
+Tags: [API: pytest] [Boundary]
 Preconditions: Booking section is open at https://automationintesting.online/#booking; other fields are valid.
 Steps:
   1. Test Firstname with lengths 2 (reject), 3 (accept), 18 (accept), and 19 (reject).
@@ -100,6 +110,7 @@ Expected Result: Lengths 3 and 18 are accepted; 2 and 19 are rejected with a siz
 
 TC-U11 | Boundary value check for Lastname length (3-18 chars)
 Type: Boundary | Priority: Medium
+Tags: [API: pytest] [Boundary]
 Preconditions: Booking section is open at https://automationintesting.online/#booking; other fields are valid.
 Steps:
   1. Test Lastname with lengths 2 (reject), 3 (accept), 18 (accept), and 19 (reject).
@@ -107,6 +118,7 @@ Expected Result: Lengths 3 and 18 are accepted; 2 and 19 are rejected with a siz
 
 TC-U12 | Boundary value check for Email length (3-30 chars)
 Type: Boundary | Priority: Medium
+Tags: [API: pytest] [Boundary]
 Preconditions: Booking section is open at https://automationintesting.online/#booking; other fields are valid.
 Steps:
   1. Test valid-format Email with lengths 2 (reject), 3 (accept), 30 (accept), and 31 (reject).
@@ -116,6 +128,7 @@ Expected Result: Lengths 3 and 30 are accepted; 2 and 31 are rejected with a siz
 
 TC-U13 | Submit contact form "Send Us a Message" with valid data
 Type: Positive | Priority: Medium
+Tags: [UI: Playwright + pytest] [Smoke]
 Preconditions: Contact form is visible at https://automationintesting.online/#contact.
 Steps:
   1. Fill Name, Email, Phone, Subject, and Message with valid values.
@@ -124,6 +137,7 @@ Expected Result: Submission succeeds and confirmation message is displayed.
 
 TC-U14 | Reject contact form "Send Us a Message" submission with all required fields empty
 Type: Negative | Priority: High
+Tags: [API: Postman] [Negative]
 Preconditions: Contact form is visible at https://automationintesting.online/#contact.
 Steps:
   1. Leave Name, Email, Phone, Subject, and Message empty.
@@ -142,6 +156,7 @@ Expected Result: Form is not submitted and validation messages are shown (order 
 
 TC-U15 | Navigate directly to User App sections via anchor links
 Type: Positive | Priority: Low
+Tags: [Manual only] [UX / Smoke]
 Preconditions: Browser is open and able to load https://automationintesting.online/.
 Steps:
   1. Open https://automationintesting.online/#rooms and verify the rooms section is visible.
@@ -161,6 +176,7 @@ TEST CASES — ADMIN PANEL (https://automationintesting.online/admin)
 
 TC-A01 | Log in to Admin Panel with valid credentials
 Type: Positive | Priority: High
+Tags: [UI: Playwright + pytest] [API: Postman] [Smoke]
 Preconditions: Admin login page is open at https://automationintesting.online/admin; valid credentials exist.
 Steps:
   1. Enter valid username and password.
@@ -169,6 +185,7 @@ Expected Result: User is authenticated, session token is established, and the ro
 
 TC-A02 | Reject Admin Panel login with empty or invalid credentials
 Type: Negative | Priority: High
+Tags: [UI: Playwright + pytest (1 smoke)] [API: Postman] [Negative]
 Preconditions: Admin login page is open at https://automationintesting.online/admin.
 Steps:
   1. Attempt to log in with empty username and/or password.
@@ -179,6 +196,7 @@ Expected Result: Login is denied and "Invalid credentials" error message is disp
 
 TC-A03 | Create a new room with valid data and multi-select features
 Type: Positive | Priority: High
+Tags: [API: Postman] [UI: Playwright + pytest (smoke)] [CRUD] [Known Risk: BUG-01 500]
 Preconditions: User is logged in at https://automationintesting.online/admin/rooms.
 Steps:
   1. Enter a unique Room # (input field).
@@ -191,6 +209,7 @@ Expected Result: Room is created, appears in the Admin Panel rooms list, and per
 
 TC-A04 | Reject room creation with empty required input fields
 Type: Negative | Priority: High
+Tags: [API: Postman] [Negative]
 Preconditions: User is logged in at https://automationintesting.online/admin/rooms.
 Steps:
   1. Leave required inputs (e.g., Room #, Price) empty.
@@ -199,6 +218,7 @@ Expected Result: Room is not created; request fails with 400 Bad Request and val
 
 TC-A05 | Edit an existing room's details
 Type: Positive | Priority: Medium
+Tags: [API: Postman] [CRUD]
 Preconditions: User is logged in at https://automationintesting.online/admin/rooms; at least one room exists.
 Steps:
   1. Click on an existing room to open its edit view.
@@ -208,6 +228,7 @@ Expected Result: Updated room attributes are saved and persist after page reload
 
 TC-A06 | Delete a room using the remove (X) control
 Type: Positive | Priority: High
+Tags: [API: Postman] [API: pytest cleanup] [CRUD]
 Preconditions: User is logged in at https://automationintesting.online/admin/rooms; a test room created by QA exists.
 Steps:
   1. Click the delete (X) button next to the test room.
@@ -218,6 +239,7 @@ Expected Result: The room is removed from the Admin Panel rooms list and does no
 
 TC-A07 | View active bookings on the Report calendar
 Type: Positive | Priority: Medium
+Tags: [Manual only] [Visual]
 Preconditions: User is logged in at https://automationintesting.online/admin/report.
 Steps:
   1. Open /admin/report.
@@ -228,6 +250,7 @@ Expected Result: Calendar renders cleanly and displays active bookings without c
 
 TC-A08 | Update B&B, Map, Contact, and Address branding details
 Type: Positive | Priority: Medium
+Tags: [Manual only] [Shared-sandbox risk]
 Preconditions: User is logged in at https://automationintesting.online/admin/branding.
 Steps:
   1. Review existing defaults (e.g., Name: "Shady Meadows B&B", Logo: "/images/rbp-logo.jpg", Latitude: 52.6351204, Longitude: 1.2733774, Phone: 012345678901, Email: fake@fakeemail.com, Address: Shady Meadows B&B / Shadows valley / Newingtonfordburyshire / Dilbery / N1 1AA).
@@ -239,6 +262,7 @@ Expected Result: Updated branding details persist after reload (note: revert tes
 
 TC-A09 | View submitted contact messages in Admin Panel
 Type: Positive | Priority: Medium
+Tags: [UI: Playwright + pytest (optional)] [Sanity]
 Preconditions: User is logged in at https://automationintesting.online/admin/message; at least one message was submitted via User App (#contact).
 Steps:
   1. Open /admin/message.
@@ -247,6 +271,7 @@ Expected Result: Message details are visible with sender/content information.
 
 TC-A10 | Delete a contact message using the remove (X) control
 Type: Positive | Priority: Medium
+Tags: [API: Postman] [API: pytest cleanup] [Cleanup]
 Preconditions: User is logged in at https://automationintesting.online/admin/message; a message exists in the list.
 Steps:
   1. Click the delete (X) button next to the message.
