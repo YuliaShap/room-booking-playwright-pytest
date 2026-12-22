@@ -149,3 +149,106 @@ Steps:
   3. Open https://automationintesting.online/#location and verify the location/map section is visible.
   4. Open https://automationintesting.online/#contact and verify the contact form is visible.
 Expected Result: Each anchor URL loads the page and scrolls to/displays its corresponding section without broken layout or errors.
+
+
+
+
+================================================================================
+TEST CASES — ADMIN PANEL (https://automationintesting.online/admin)
+================================================================================
+
+--- Authentication ---
+
+TC-A01 | Log in to Admin Panel with valid credentials
+Type: Positive | Priority: High
+Preconditions: Admin login page is open at https://automationintesting.online/admin; valid credentials exist.
+Steps:
+  1. Enter valid username and password.
+  2. Click Login / Sign in.
+Expected Result: User is authenticated, session token is established, and the rooms management view (/admin/rooms) is displayed.
+
+TC-A02 | Reject Admin Panel login with empty or invalid credentials
+Type: Negative | Priority: High
+Preconditions: Admin login page is open at https://automationintesting.online/admin.
+Steps:
+  1. Attempt to log in with empty username and/or password.
+  2. Attempt to log in with incorrect username or password.
+Expected Result: Login is denied and "Invalid credentials" error message is displayed.
+
+--- Rooms Management (/admin/rooms) ---
+
+TC-A03 | Create a new room with valid data and multi-select features
+Type: Positive | Priority: High
+Preconditions: User is logged in at https://automationintesting.online/admin/rooms.
+Steps:
+  1. Enter a unique Room # (input field).
+  2. Select Type from dropdown (Single, Double, Twin, Suite, Family).
+  3. Select Accessible (true or false).
+  4. Enter a valid Price.
+  5. Select one or more room feature checkboxes/options (WiFi, TV, Radio, Refreshments, Safe, Views).
+  6. Click Create.
+Expected Result: Room is created, appears in the Admin Panel rooms list, and persists after page reload.
+
+TC-A04 | Reject room creation with empty required input fields
+Type: Negative | Priority: High
+Preconditions: User is logged in at https://automationintesting.online/admin/rooms.
+Steps:
+  1. Leave required inputs (e.g., Room #, Price) empty.
+  2. Click Create.
+Expected Result: Room is not created; request fails with 400 Bad Request and validation feedback is shown.
+
+TC-A05 | Edit an existing room's details
+Type: Positive | Priority: Medium
+Preconditions: User is logged in at https://automationintesting.online/admin/rooms; at least one room exists.
+Steps:
+  1. Click on an existing room to open its edit view.
+  2. Update Room, Type, Accessible, Room price, Description, Room features, or Image.
+  3. Save changes.
+Expected Result: Updated room attributes are saved and persist after page reload.
+
+TC-A06 | Delete a room using the remove (X) control
+Type: Positive | Priority: High
+Preconditions: User is logged in at https://automationintesting.online/admin/rooms; a test room created by QA exists.
+Steps:
+  1. Click the delete (X) button next to the test room.
+  2. Confirm deletion if prompted.
+Expected Result: The room is removed from the Admin Panel rooms list and does not reappear after reload.
+
+--- Bookings Report (/admin/report) ---
+
+TC-A07 | View active bookings on the Report calendar
+Type: Positive | Priority: Medium
+Preconditions: User is logged in at https://automationintesting.online/admin/report.
+Steps:
+  1. Open /admin/report.
+  2. Inspect the calendar for active bookings and date ranges.
+Expected Result: Calendar renders cleanly and displays active bookings without console or network errors.
+
+--- Branding & Site Settings (/admin/branding) ---
+
+TC-A08 | Update B&B, Map, Contact, and Address branding details
+Type: Positive | Priority: Medium
+Preconditions: User is logged in at https://automationintesting.online/admin/branding.
+Steps:
+  1. Review existing defaults (e.g., Name: "Shady Meadows B&B", Logo: "/images/rbp-logo.jpg", Latitude: 52.6351204, Longitude: 1.2733774, Phone: 012345678901, Email: fake@fakeemail.com, Address: Shady Meadows B&B / Shadows valley / Newingtonfordburyshire / Dilbery / N1 1AA).
+  2. Modify one or more fields across B&B details, Map details, Contact details, or Address details and save.
+  3. Reload the page and verify updated values.
+Expected Result: Updated branding details persist after reload (note: revert test changes on shared sandbox if needed).
+
+--- Contact Messages (/admin/message) ---
+
+TC-A09 | View submitted contact messages in Admin Panel
+Type: Positive | Priority: Medium
+Preconditions: User is logged in at https://automationintesting.online/admin/message; at least one message was submitted via User App (#contact).
+Steps:
+  1. Open /admin/message.
+  2. Locate the submitted message in the list.
+Expected Result: Message details are visible with sender/content information.
+
+TC-A10 | Delete a contact message using the remove (X) control
+Type: Positive | Priority: Medium
+Preconditions: User is logged in at https://automationintesting.online/admin/message; a message exists in the list.
+Steps:
+  1. Click the delete (X) button next to the message.
+  2. Reload the page.
+Expected Result: The message is deleted and no longer appears in the list.
